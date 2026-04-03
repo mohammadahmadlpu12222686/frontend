@@ -1,0 +1,375 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SHSEWS Government Design System - Professional Health Surveillance Theme 
+All colors MUST be HSL for government-grade accessibility and consistency.
+*/
+
+@layer base {
+  :root {
+    /* Government Background Colors */
+    --background: 210 20% 98%;
+    --foreground: 220 13% 18%;
+
+    /* Government Card System */
+    --card: 0 0% 100%;
+    --card-foreground: 220 13% 18%;
+
+    /* Popover System */
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 13% 18%;
+
+    /* Government Primary - Professional Blue */
+    --primary: 220 70% 45%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 220 70% 40%;
+    --primary-light: 220 70% 95%;
+
+    /* Government Secondary - Health Green */
+    --secondary: 140 60% 45%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-hover: 140 60% 40%;
+    --secondary-light: 140 60% 95%;
+
+    /* Government Muted Colors */
+    --muted: 210 20% 96%;
+    --muted-foreground: 220 13% 46%;
+
+    /* Government Accent - Warning Orange */
+    --accent: 35 90% 55%;
+    --accent-foreground: 0 0% 100%;
+    --accent-light: 35 90% 95%;
+
+    /* Government Alert Colors */
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 140 60% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 35 90% 55%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Government Border & Input */
+    --border: 220 13% 88%;
+    --input: 220 13% 88%;
+    --ring: 220 70% 45%;
+
+    /* Government Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(220 70% 45%), hsl(220 70% 35%));
+    --gradient-secondary: linear-gradient(135deg, hsl(140 60% 45%), hsl(140 60% 35%));
+    --gradient-hero: linear-gradient(135deg, hsl(220 70% 45%), hsl(140 60% 45%));
+    --gradient-subtle: linear-gradient(180deg, hsl(210 20% 98%), hsl(210 20% 96%));
+
+    /* Government Shadows */
+    --shadow-card: 0 2px 8px hsl(220 13% 18% / 0.08);
+    --shadow-elevated: 0 8px 24px hsl(220 13% 18% / 0.12);
+    --shadow-government: 0 4px 16px hsl(220 70% 45% / 0.15);
+
+    /* Government Spacing & Sizing */
+    --radius: 0.5rem;
+    --radius-lg: 0.75rem;
+
+    /* Government Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    /* Dashboard Specific Colors */
+    --dashboard-bg: 210 20% 98%;
+    --sidebar-bg: 0 0% 100%;
+    --header-bg: 220 70% 45%;
+    --status-good: 140 60% 45%;
+    --status-warning: 35 90% 55%;
+    --status-critical: 0 70% 50%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@layer components {
+  /* Government Card Components */
+  .gov-card {
+    @apply bg-card border border-border rounded-lg shadow-sm;
+  }
+
+  .gov-card-elevated {
+    @apply bg-card border border-border rounded-lg;
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .gov-hero-card {
+    @apply bg-card border border-border rounded-lg;
+    box-shadow: var(--shadow-government);
+  }
+
+  /* Government Buttons */
+  .btn-government {
+    @apply inline-flex items-center justify-center rounded-md px-6 py-3 text-sm font-semibold transition-all duration-300;
+    background: var(--gradient-primary);
+    color: hsl(var(--primary-foreground));
+  }
+
+  .btn-government:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-government);
+  }
+
+  .btn-secondary-gov {
+    @apply inline-flex items-center justify-center rounded-md px-6 py-3 text-sm font-semibold transition-all duration-300;
+    background: var(--gradient-secondary);
+    color: hsl(var(--secondary-foreground));
+  }
+
+  .btn-secondary-gov:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-government);
+  }
+
+  /* Government Hero Section */
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  .hero-overlay {
+    background: linear-gradient(135deg, hsl(220 70% 45% / 0.9), hsl(140 60% 45% / 0.8));
+  }
+
+  /* Status Indicators */
+  .status-good {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
+    background-color: hsl(var(--status-good) / 0.1);
+    color: hsl(var(--status-good));
+    border: 1px solid hsl(var(--status-good) / 0.2);
+  }
+
+  .status-warning {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
+    background-color: hsl(var(--status-warning) / 0.1);
+    color: hsl(var(--status-warning));
+    border: 1px solid hsl(var(--status-warning) / 0.2);
+  }
+
+  .status-critical {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
+    background-color: hsl(var(--status-critical) / 0.1);
+    color: hsl(var(--status-critical));
+    border: 1px solid hsl(var(--status-critical) / 0.2);
+  }
+
+  /* Dashboard KPI Cards */
+  .kpi-card {
+    @apply gov-card p-6 text-center;
+    transition: var(--transition-smooth);
+  }
+
+  .kpi-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .kpi-number {
+    @apply text-3xl font-bold mb-2;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Animation Classes */
+  .slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+  }
+
+  .fade-in-delay {
+    animation: fadeInDelay 0.8s ease-out forwards;
+  }
+
+  .scale-hover {
+    transition: var(--transition-smooth);
+  }
+
+  .scale-hover:hover {
+    transform: scale(1.02);
+  }
+}
+
+@layer utilities {
+  /* Government Gradients */
+  .bg-gradient-government {
+    background: var(--gradient-primary);
+  }
+
+  .bg-gradient-health {
+    background: var(--gradient-secondary);
+  }
+
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .bg-gradient-subtle {
+    background: var(--gradient-subtle);
+  }
+
+  /* Government Text Colors */
+  .text-government {
+    color: hsl(var(--primary));
+  }
+
+  .text-health {
+    color: hsl(var(--secondary));
+  }
+
+  /* Government Shadows */
+  .shadow-government {
+    box-shadow: var(--shadow-government);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  /* 3D Effect Classes */
+  .button-3d {
+    transform: perspective(1000px) rotateX(15deg);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+  }
+
+  .button-3d::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(0,0,0,0.1));
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  .button-3d:hover {
+    transform: perspective(1000px) rotateX(0deg) translateY(-4px);
+    box-shadow: 0 12px 32px hsl(220 70% 45% / 0.3);
+  }
+
+  /* Interactive Card Effects */
+  .card-interactive {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+  }
+
+  .card-interactive:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 20px 40px hsl(220 13% 18% / 0.15);
+  }
+}
+
+/* Custom Animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDelay {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  60% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-government {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+.pulse-government {
+  animation: pulse-government 2s ease-in-out infinite;
+}
